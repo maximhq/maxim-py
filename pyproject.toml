@@ -125,4 +125,5 @@ constraint-dependencies = [
   "pydantic-ai>=2.53.0",
   # keep main's aiplatform 2.x on py3.13+ (resolver otherwise downgrades it to 1.x)
   "google-cloud-aiplatform>=2.1.0",
+  "langsmith>=0.8.18",
 ]
