@@ -78,10 +78,11 @@ dev = [
 ]
 
 # The dev tooling (crewai, google-adk, livekit-agents, ...) has dropped Python 3.9,
-# so resolve the dev lockfile against 3.10+ only. This does NOT affect the published
+# and security-patched pillow/filelock/dnspython require 3.11+, so resolve the dev
+# lockfile against 3.11-3.14 only. This does NOT affect the published
 # package, which still supports Python >= 3.9.20 per [project].requires-python.
 [tool.uv]
-environments = ["python_full_version >= '3.10'"]
+environments = ["python_full_version >= '3.11' and python_full_version < '3.15'"]
 constraint-dependencies = [
   "pyjwt>=2.15.0",
   "urllib3>=2.8.0",
@@ -100,4 +101,8 @@ constraint-dependencies = [
   "werkzeug>=3.1.9",
   "multidict>=6.9.1",
   "banks>=2.5.1",
+  "pillow>=13.0.0",
+  "filelock>=4.2.1",
+  "dnspython>=2.9.2",
+  "litellm>=1.100.4",
 ]
