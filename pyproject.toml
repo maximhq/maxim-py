@@ -123,4 +123,6 @@ constraint-dependencies = [
   "opentelemetry-api>=1.45.2",
   "pydantic-ai-slim>=2.53.0",
   "pydantic-ai>=2.53.0",
+  # keep main's aiplatform 2.x on py3.13+ (resolver otherwise downgrades it to 1.x)
+  "google-cloud-aiplatform>=2.1.0",
 ]
