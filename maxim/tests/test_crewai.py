@@ -1,7 +1,14 @@
 import os
 import unittest
+
+import pytest
 from dotenv import load_dotenv
-from crewai import Agent, Task, Crew, Process
+
+# crewai lives in the separate `crewai` dependency group (it conflicts with `dev`),
+# so skip this module when it is not installed. Run it with:
+#   uv run --no-default-groups --group crewai pytest maxim/tests/test_crewai.py
+pytest.importorskip("crewai")
+from crewai import Agent, Task, Crew, Process  # noqa: E402
 
 from maxim import Maxim
 from maxim.logger.crewai import instrument_crewai
