@@ -100,6 +100,8 @@ constraint-dependencies = [
   "pyjwt>=2.15.0",
   "urllib3>=2.8.0",
   "oauthlib>=4.0.1",
+  # floor for the onnxruntime bump from #151
+  "onnxruntime>=1.23.1",
   # Security floors for transitive dev dependencies (Dependabot alerts)
   "nltk>=3.10.4",
   "aiohttp>=3.14.4",
